@@ -1792,6 +1792,7 @@ private:
 
     void cleanup() {
         destroyBuffer(sbtBuffer);
+
         if (denoisePipeline)   vkDestroyPipeline(dev, denoisePipeline, nullptr);
         if (denoisePipeLayout) vkDestroyPipelineLayout(dev, denoisePipeLayout, nullptr);
         if (denoiseLayout)     vkDestroyDescriptorSetLayout(dev, denoiseLayout, nullptr);
@@ -1799,11 +1800,9 @@ private:
         if (pipelineLayout) vkDestroyPipelineLayout(dev, pipelineLayout, nullptr);
         if (descPool)       vkDestroyDescriptorPool(dev, descPool, nullptr);
         if (descLayout)     vkDestroyDescriptorSetLayout(dev, descLayout, nullptr);
-
         if (storageView) vkDestroyImageView(dev, storageView, nullptr);
         if (storageImage) vkDestroyImage(dev, storageImage, nullptr);
         if (storageMem) vkFreeMemory(dev, storageMem, nullptr);
-
         if (guideView)   vkDestroyImageView(dev, guideView, nullptr);
         if (guideImage)  vkDestroyImage(dev, guideImage, nullptr);
         if (guideMem)    vkFreeMemory(dev, guideMem, nullptr);
@@ -1816,16 +1815,15 @@ private:
         if (pongView)    vkDestroyImageView(dev, pongView, nullptr);
         if (pongImage)   vkDestroyImage(dev, pongImage, nullptr);
         if (pongMem)     vkFreeMemory(dev, pongMem, nullptr);
-
         if (accumView) vkDestroyImageView(dev, accumView, nullptr);
         if (accumImage) vkDestroyImage(dev, accumImage, nullptr);
         if (histView) vkDestroyImageView(dev, histView, nullptr);
         if (histImage) vkDestroyImage(dev, histImage, nullptr);
         if (accumMem) vkFreeMemory(dev, accumMem, nullptr);
         if (histMem) vkFreeMemory(dev, histMem, nullptr);
-
         if (tlas) pvkDestroyAccelerationStructure(dev, tlas, nullptr);
         if (blas) pvkDestroyAccelerationStructure(dev, blas, nullptr);
+
         destroyBuffer(tlasBuffer);
         destroyBuffer(blasBuffer);
         destroyBuffer(asScratch);
@@ -1838,7 +1836,6 @@ private:
         if (semImageAvailable) vkDestroySemaphore(dev, semImageAvailable, nullptr);
         if (semRenderFinished) vkDestroySemaphore(dev, semRenderFinished, nullptr);
         if (cmdPool) vkDestroyCommandPool(dev, cmdPool, nullptr);
-
         if (swapchain) vkDestroySwapchainKHR(dev, swapchain, nullptr);
         if (dev) vkDestroyDevice(dev, nullptr);
 
@@ -1847,6 +1844,7 @@ private:
                 instance, "vkDestroyDebugUtilsMessengerEXT");
             if (fn) fn(instance, debugMessenger, nullptr);
         }
+
         if (surface) vkDestroySurfaceKHR(instance, surface, nullptr);
         if (instance) vkDestroyInstance(instance, nullptr);
     }
@@ -1862,6 +1860,7 @@ int WINAPI WinMain(HINSTANCE hInst, HINSTANCE, LPSTR, int) {
         freopen_s(&f, "CONOUT$", "w", stdout);
         freopen_s(&f, "CONOUT$", "w", stderr);
     }
+
     try {
         RayTracer app;
         app.run(hInst);
@@ -1870,5 +1869,6 @@ int WINAPI WinMain(HINSTANCE hInst, HINSTANCE, LPSTR, int) {
         MessageBoxA(nullptr, e.what(), "Vulkan Ray Tracer - Error", MB_OK | MB_ICONERROR);
         return 1;
     }
+
     return 0;
 }
